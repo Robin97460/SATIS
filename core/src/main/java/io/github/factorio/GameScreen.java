@@ -1059,7 +1059,7 @@ public class GameScreen implements Screen {
             if (tiles[cellX][cellY].type != TileType.EMPTY) return false;
             if (buildingGrid[cellX][cellY] != null) return false;
             if (belts[cellX][cellY] != null) return false;
-            return true;
+            return isOutputFilterPlacementAllowed(cellX, cellY);
         }
 
         for (int x = cellX; x < cellX + width; x++) {
@@ -1086,6 +1086,20 @@ public class GameScreen implements Screen {
             }
         }
         return type.unlockTier <= getTier();
+    }
+
+    private boolean isOutputFilterPlacementAllowed(int cellX, int cellY) {
+        if (hq == null) return false;
+        int left = hq.x - 1;
+        int right = hq.x + hq.width;
+        int bottom = hq.y - 1;
+        int top = hq.y + hq.height;
+
+        if (cellX == left && cellY >= hq.y && cellY < hq.y + hq.height) return true;
+        if (cellX == right && cellY >= hq.y && cellY < hq.y + hq.height) return true;
+        if (cellY == bottom && cellX >= hq.x && cellX < hq.x + hq.width) return true;
+        if (cellY == top && cellX >= hq.x && cellX < hq.x + hq.width) return true;
+        return false;
     }
 
     private void placeBuilding(int cellX, int cellY, BuildingType type) {

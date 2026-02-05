@@ -16,11 +16,14 @@ public class ChestBuilding extends Building {
 
     @Override
     public boolean canAccept(ResourceType resource) {
+        ResourceType existing = output.firstType();
+        if (existing != null && existing != resource) return false;
         return output.canAdd(resource, 1);
     }
 
     @Override
     public boolean accept(ResourceType resource) {
+        if (!canAccept(resource)) return false;
         return output.add(resource, 1);
     }
 
